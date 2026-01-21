@@ -1,0 +1,114 @@
+<html>
+  <head>
+    <title>Shop Machi</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css"/>
+    <style rel="stylesheet">
+      .gray-overlay {
+        background-color: #a29c9c;
+        width:90%;
+        height:100%;
+        transition: 1s;
+        margin-left:-40%;
+      }
+      .skew-20 {
+        -ms-transform: skewX(-20deg); /* IE 9 */
+        -webkit-transform: skewX(-20deg); /* Safari */
+        transform: skewX(-20deg);
+        padding-left:50%;
+      }
+      .un-skew {
+        -ms-transform: skewX(0deg); /* IE 9 */
+        -webkit-transform: skewX(0deg); /* Safari */
+        transform: skewX(0deg);
+        padding-left:50%;
+      }
+      .content {
+        position: absolute;
+        top: 25%;
+        left: 0%;
+        padding: 50px;
+      }
+      .moreInfo {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 50%;
+        border: 2px;
+        bottom: 0;
+        border: 3px solid #f36;
+        display: none;
+      }
+      .slideInRight {
+        -webkit-animation-name: slideInRight;
+        -webkit-animation-duration: 0.7s;
+        animation-name: slideInRight;
+        animation-duration: 0.7s;
+      }
+      @-webkit-keyframes slideInRight {
+          from {margin-right: -100%; opacity: 0}
+          to {margin-right: 0; opacity: 1}
+      }
+
+      @keyframes slideInRight {
+          from {margin-right:-100%; opacity: 0}
+          to {margin-right: 0; opacity: 1}
+      }
+      .slideOutRight {
+        -webkit-animation-name: slideOutRight;
+        -webkit-animation-duration: 1s;
+        animation-name: slideOutRight;
+        animation-duration: 1s;
+      }
+      @-webkit-keyframes slideOutRight {
+          from {margin-right: 0; opacity: 1}
+          to {margin-right: -100%; opacity: 0}
+      }
+
+      @keyframes slideOutRight {
+        from {margin-right: 0; opacity: 1}
+        to {margin-right: -100%; opacity: 0}
+      }
+      body, .container-fluid {
+        overflow: hidden;
+      }
+    </style>
+    <script>
+    var isShown = false;
+      function showMoreInfo() {
+        if(!isShown) {
+          $("#moreInfo").removeClass('slideOutRight');
+          $("#grayOverlay").removeClass('skew-20');
+          $("#grayOverlay").addClass('un-skew');
+          $("#moreInfo").show();
+          $("#moreInfo").addClass('slideInRight');
+          isShown = true;
+        } else {
+          isShown = false;
+          $("#grayOverlay").removeClass('un-skew');
+          $("#grayOverlay").addClass('skew-20');
+          $("#moreInfo").removeClass('slideInRight');
+          $("#moreInfo").addClass('slideOutRight');
+          setTimeout(function() {
+            $("#moreInfo").hide();
+          }, 900);
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div class="container-fluid">
+      <div class="row">
+        <div id="grayOverlay" class="gray-overlay skew-20">
+        </div>
+        <div id="moreInfo" class="moreInfo">
+          <h1>moreinfo here</h1>
+        </div>
+        <div id="content" class="content">
+          <button class="btn btn-primary" onclick="showMoreInfo()">More Info</button>
+        </div>
+      </div>
+    </div>
+  </body>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.0/jquery.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+</html>
